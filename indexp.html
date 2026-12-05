@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  --paper:#eef3f8; --ink:#14213d; --muted:#4a5a78; --line:#c5d2e3; --accent:#ff5a1f; --card:#f8fbff;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){--paper:#0f1a2e;--ink:#e8eefb;--muted:#9fb0cf;--line:#26385a;--accent:#ff7a45;--card:#142340;color-scheme:dark}
+}
+:root[data-theme="dark"]{--paper:#0f1a2e;--ink:#e8eefb;--muted:#9fb0cf;--line:#26385a;--accent:#ff7a45;--card:#142340;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 "Instrument Sans",system-ui,sans-serif;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:32px 32px;background-attachment:local}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--paper);z-index:10}
+main{max-width:860px;margin:0 auto;padding:0 20px 80px}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;margin:0;line-height:1.05}
+nav{display:flex;gap:18px;flex-wrap:wrap;padding:22px 0;font-weight:500}
+nav a{color:var(--ink);text-decoration:none;border-bottom:2px solid transparent}
+nav a:hover,nav a:focus-visible{border-color:var(--accent);outline:none}
+.hero{padding:56px 0 72px}
+.hero h1{font-size:clamp(3rem,13vw,7rem);font-weight:800;letter-spacing:-.03em}
+.hero h1 span{background:var(--paper);padding:0 .1em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.hero p{max-width:34ch;font-size:1.25rem;color:var(--muted);margin:22px 0 0;background:var(--paper)}
+section{padding:48px 0;border-top:2px solid var(--ink)}
+section>h2{font-size:clamp(1.8rem,6vw,2.6rem);margin-bottom:26px;background:var(--paper);display:inline-block;padding-right:12px}
+.skills{display:grid;gap:14px}
+.skillrow{background:var(--card);border:1.5px solid var(--ink);padding:16px 18px}
+.skillrow h3{font-size:1.15rem;margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{border:1.5px solid var(--ink);padding:3px 12px;border-radius:99px;font-weight:500}
+.proj{display:block;padding:22px 0;border-bottom:1.5px solid var(--line);background:var(--paper)}
+.proj h3{font-size:clamp(1.7rem,6vw,2.4rem)}
+.proj p{margin:8px 0 10px;color:var(--muted);max-width:52ch}
+.proj .tags{font-weight:500;font-size:.95rem}
+.proj a{color:var(--accent);font-weight:500}
+ul.plain{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+ul.plain li{background:var(--card);border-left:6px solid var(--accent);padding:14px 18px}
+ul.plain b{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-size:1.2rem;display:block}
+ul.plain small{color:var(--muted);font-size:1rem}
+.contact a{display:block;font:800 clamp(1.6rem,7vw,2.6rem)/1.3 "Bricolage Grotesque",system-ui,sans-serif;color:var(--ink);text-decoration:none;background:var(--paper);width:fit-content}
+.contact a:hover,.contact a:focus-visible{color:var(--accent);outline:none}
+footer{padding-top:40px;color:var(--muted);font-size:.95rem}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<main>
+<nav aria-label="Sections">
+  <a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#achievements">Achievements</a><a href="#contact">Contact</a>
+</nav>
+
+<header class="hero">
+  <h1><span id="name"></span></h1>
+  <p id="tagline"></p>
+</header>
+
+<section id="skills"><h2>Skills</h2><div class="skills" id="skillList"></div></section>
+<section id="projects"><h2>Projects</h2><div id="projList"></div></section>
+<section id="achievements"><h2>Achievements</h2><ul class="plain" id="achList"></ul></section>
+<section id="contact" class="contact"><h2>Contact</h2><div id="contactList"></div></section>
+<footer id="foot"></footer>
+</main>
+
+<script>
+/* Edit this block: your name, text and links. The page builds itself from it. */
+const DATA = {
+  name: "Monika Choudhary",
+  tagline: "I’m an IT student who builds web apps with HTML, CSS and JavaScript, and I like turning real campus and community problems into working projects.",
+  skills: [
+    { group: "Web", items: ["HTML", "CSS", "JavaScript"] },
+    { group: "Languages", items: ["C", "C++"] },
+    { group: "Problem solving", items: ["DSA"] }
+  ],
+  projects: [
+    { title: "CampusConnect", text: "I built CampusConnect to bring students and the Placement & Training Cell onto one portal. Students get a dashboard, placement opportunities, a training hub and a placement tracker. Admins manage everything from their own dashboard, and the Smart Eligibility Checker shows which drives a student qualifies for.", tags: "HTML, CSS, JavaScript, LocalStorage", link: "#" },
+    { title: "Resource Reach", text: "I made Resource Reach to help people in need find food, shelter, clothing, medical help, jobs and legal aid in one place. It uses AI to suggest the right resources for what someone needs, shows local options and lists emergency helplines.", tags: "HTML, CSS, JavaScript, AI API", link: "#" },
+    { title: "LEAFLOOP – Waste to Green", text: "LEAFLOOP is my campus sustainability idea. Instead of dumping fallen leaves and organic waste, we turn them into compost, which keeps the campus cleaner and greener at very low cost.", tags: "Sustainability, Composting", link: "#" }
+  ],
+  achievements: [
+    { title: "Siemens Scholar", note: "" },
+    { title: "Hackathon participation", note: "" },
+    { title: "Certifications", note: "" }
+  ],
+  contact: [
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/monika-choudhary-21945537a" },
+    { label: "Email", href: "mailto:choudharymonika46113@gmail.com" }
+  ]
+};
+
+const $ = id => document.getElementById(id);
+const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.textContent = html; return e; };
+
+$("name").textContent = DATA.name;
+$("tagline").textContent = DATA.tagline;
+document.title = DATA.name + " – Portfolio";
+
+DATA.skills.forEach(s => {
+  const row = el("div", "skillrow"); row.append(el("h3", "", s.group));
+  const chips = el("div", "chips"); s.items.forEach(i => chips.append(el("span", "", i)));
+  row.append(chips); $("skillList").append(row);
+});
+
+DATA.projects.forEach(p => {
+  const d = el("article", "proj");
+  d.append(el("h3", "", p.title), el("p", "", p.text), el("div", "tags", p.tags));
+  if (p.link && p.link !== "#") { const a = el("a", "", "View project"); a.href = p.link; a.target = "_blank"; a.rel = "noopener"; d.append(a); }
+  $("projList").append(d);
+});
+
+DATA.achievements.forEach(x => { const li = el("li"); li.append(el("b", "", x.title)); if (x.note) li.append(el("small", "", x.note)); $("achList").append(li); });
+
+DATA.contact.forEach(c => { const a = el("a", "", c.label); a.href = c.href; if (c.href.startsWith("http")) { a.target = "_blank"; a.rel = "noopener"; } $("contactList").append(a); });
+
+$("foot").textContent = "© " + new Date().getFullYear() + " " + DATA.name;
+</script>
+</body>
+</html>
